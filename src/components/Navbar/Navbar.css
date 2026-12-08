@@ -1,0 +1,152 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(241, 225, 211, 0.94);
+  backdrop-filter: blur(10px);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+}
+
+.navbar__logo {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.navbar__links {
+  display: flex;
+  gap: 36px;
+}
+
+.navbar__links a {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  position: relative;
+  padding: 4px 0;
+}
+
+.navbar__links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+
+.navbar__links a:hover::after {
+  width: 100%;
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.navbar__actions > button,
+.navbar__actions > a:not(.btn) {
+  display: grid;
+  place-items: center;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.navbar__actions > button:hover,
+.navbar__actions > a:not(.btn):hover {
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.navbar {
+  transition: box-shadow 0.3s, background 0.3s;
+}
+
+.navbar.is-scrolled {
+  background: rgba(243, 229, 216, 0.96);
+  box-shadow: 0 6px 24px rgba(80, 50, 30, 0.08);
+}
+
+.navbar__links a.active[href='/shop'] {
+  color: var(--accent);
+}
+
+.navbar__cart {
+  position: relative;
+}
+
+.navbar__cart span {
+  position: absolute;
+  top: -7px;
+  right: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--white);
+  font-size: 10px;
+  display: grid;
+  place-items: center;
+  animation: bump 0.4s ease;
+}
+
+@keyframes bump {
+  50% {
+    transform: scale(1.4);
+  }
+}
+
+.navbar__cta {
+  padding: 9px 22px;
+  font-size: 13px;
+}
+
+.navbar__toggle,
+.navbar__mobile-cta {
+  display: none !important;
+}
+
+@media (max-width: 900px) {
+  .navbar__links {
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    padding: 28px 24px 32px;
+    background: var(--sand);
+    border-bottom: 1px solid rgba(43, 36, 32, 0.08);
+    box-shadow: var(--shadow);
+    transform: translateY(-10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+
+  .navbar__links.is-open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .navbar__toggle,
+  .navbar__mobile-cta {
+    display: inline-flex !important;
+  }
+
+  .navbar__cta {
+    display: none;
+  }
+}

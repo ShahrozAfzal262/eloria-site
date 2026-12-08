@@ -1,0 +1,116 @@
+.category {
+  padding: 100px 0;
+}
+
+.category__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.category__card {
+  display: block;
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(80, 50, 30, 0.06);
+  transition: transform 0.35s, box-shadow 0.35s;
+}
+
+.category__card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+}
+
+.category__image {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: linear-gradient(180deg, #f1e3d6 0%, #e9d5c3 100%);
+  overflow: hidden;
+}
+
+.category__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.6s;
+}
+
+/* Photos with a white background blend into the beige card */
+.category__image.is-cutout img {
+  object-fit: contain;
+  object-position: bottom;
+  mix-blend-mode: multiply;
+  padding-top: 12px;
+}
+
+.category__card:hover .category__image img {
+  transform: scale(1.06);
+}
+
+.category__plus {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--white);
+  box-shadow: var(--shadow);
+  transition: background 0.25s, color 0.25s;
+}
+
+.category__card:hover .category__plus {
+  background: var(--accent);
+  color: var(--white);
+}
+
+.category__info {
+  padding: 18px 20px 20px;
+}
+
+.category__info h3 {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.category__info span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  margin-top: 4px;
+  transition: color 0.25s, gap 0.25s;
+}
+
+.category__card:hover .category__info span {
+  color: var(--accent);
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .category__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .category {
+    padding: 70px 0;
+  }
+
+  .category__grid {
+    gap: 14px;
+  }
+
+  .section-title h2 {
+    font-size: 32px;
+  }
+}

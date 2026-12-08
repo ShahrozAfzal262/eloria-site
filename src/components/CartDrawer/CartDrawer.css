@@ -1,0 +1,263 @@
+.cart {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  visibility: hidden;
+  transition: visibility 0s 0.5s;
+}
+
+.cart.is-open {
+  pointer-events: auto;
+  visibility: visible;
+  transition: visibility 0s;
+}
+
+.cart__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(28, 25, 23, 0.45);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.cart.is-open .cart__overlay {
+  opacity: 1;
+}
+
+.cart__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  background: var(--cream);
+  box-shadow: -20px 0 50px rgba(0, 0, 0, 0.15);
+  transform: translateX(100%);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cart.is-open .cart__panel {
+  transform: none;
+}
+
+.cart__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 24px;
+  border-bottom: 1px solid rgba(43, 36, 32, 0.08);
+}
+
+.cart__head h3 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.cart__head h3 span {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.cart__head button {
+  transition: transform 0.3s, color 0.2s;
+}
+
+.cart__head button:hover {
+  transform: rotate(90deg);
+  color: var(--accent);
+}
+
+.cart__empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: var(--muted);
+}
+
+.cart__shipping {
+  padding: 16px 24px;
+  font-size: 13px;
+  background: var(--cream-2);
+}
+
+.cart__shipping strong {
+  color: var(--accent);
+}
+
+.cart__bar {
+  height: 4px;
+  margin-top: 8px;
+  border-radius: 4px;
+  background: rgba(43, 36, 32, 0.1);
+  overflow: hidden;
+}
+
+.cart__bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.5s ease;
+}
+
+.cart__items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 24px;
+}
+
+.cart__item {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(43, 36, 32, 0.08);
+  animation: slideIn 0.4s ease both;
+}
+
+.cart__thumb {
+  flex-shrink: 0;
+  width: 84px;
+  height: 108px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--beige);
+}
+
+.cart__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.cart__thumb.is-cutout img {
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.cart__details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 24px;
+}
+
+.cart__name {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  transition: color 0.2s;
+}
+
+.cart__name:hover {
+  color: var(--accent);
+}
+
+.cart__meta {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.cart__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.cart__remove {
+  position: absolute;
+  top: 16px;
+  right: 0;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+
+.cart__remove:hover {
+  color: #e0463c;
+}
+
+.cart__foot {
+  padding: 20px 24px 24px;
+  border-top: 1px solid rgba(43, 36, 32, 0.08);
+  background: var(--white);
+}
+
+.cart__total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 17px;
+}
+
+.cart__note {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 4px 0 16px;
+}
+
+.cart__checkout {
+  width: 100%;
+  justify-content: center;
+  padding: 15px;
+}
+
+.cart__continue {
+  width: 100%;
+  margin-top: 10px;
+  font-size: 13px;
+  text-decoration: underline;
+  color: var(--muted);
+}
+
+/* Shared quantity stepper */
+.qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(43, 36, 32, 0.15);
+  border-radius: 999px;
+  background: var(--white);
+}
+
+.qty button {
+  width: 42px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  transition: color 0.2s;
+}
+
+.qty button:hover {
+  color: var(--accent);
+}
+
+.qty span {
+  min-width: 24px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.qty--sm button {
+  width: 30px;
+  height: 30px;
+}
+
+.qty--sm span {
+  min-width: 18px;
+  font-size: 13px;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+}

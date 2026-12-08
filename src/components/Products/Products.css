@@ -1,0 +1,9 @@
+﻿.products {
+  padding: 0 0 100px;
+}
+
+@media (max-width: 520px) {
+  .products {
+    padding-bottom: 70px;
+  }
+}

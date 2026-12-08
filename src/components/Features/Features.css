@@ -1,0 +1,47 @@
+.features {
+  background: var(--band);
+  border-bottom: 1px solid rgba(31, 26, 23, 0.05);
+}
+
+.features__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.features__item {
+  text-align: center;
+  padding: 28px 16px;
+}
+
+
+
+.features__item svg {
+  color: var(--text);
+  margin: 0 auto 8px;
+}
+
+.features__item h4 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.features__item p {
+  font-size: 11px;
+  color: #8a7f77;
+}
+
+@media (max-width: 768px) {
+  .features__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .features__item:nth-child(2) {
+    border-right: none;
+  }
+
+  .features__item:nth-child(-n + 2) {
+    border-bottom: 1px solid rgba(43, 36, 32, 0.08);
+  }
+}
