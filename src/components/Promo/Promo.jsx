@@ -3,7 +3,7 @@ import { ArrowRight, Heart, Plus } from 'lucide-react'
 import Reveal from '../Reveal/Reveal'
 import './Promo.css'
 
-const CUSTOMERS = ['/images/e1.jfif', '/images/e2.jfif', '/images/e6.jfif', '/images/e4.avif']
+const CUSTOMERS = ['/images/v2.webp', '/images/v5.webp', '/images/v7.webp', '/images/v9.webp']
 
 function Promo() {
   return (
@@ -39,7 +39,7 @@ function Promo() {
           </div>
 
           <div className="promo__image">
-            <img src="/images/e1.jfif" alt="Eloria sale collection" loading="lazy" />
+            <img src="/images/v4.webp" alt="Eloria sale collection" loading="lazy" />
           </div>
         </Reveal>
       </div>

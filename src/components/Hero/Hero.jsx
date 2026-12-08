@@ -5,8 +5,8 @@ import './Hero.css'
 
 // The product shown in the hero. Its `heroImage` is a photo without background
 // (transparent PNG/WebP) so the model sits inside the glowing circle.
-const HERO_PRODUCT = getProduct('pearl-bridal-gown')
-const AVATARS = ['/images/e1.jfif', '/images/e6.jfif', '/images/e2.jfif']
+const HERO_PRODUCT = getProduct('ivory-chikankari-suit')
+const AVATARS = ['/images/v1.webp', '/images/v4.webp', '/images/v8.webp']
 
 function Hero() {
   return (

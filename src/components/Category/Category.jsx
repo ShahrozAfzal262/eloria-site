@@ -4,10 +4,10 @@ import Reveal from '../Reveal/Reveal'
 import './Category.css'
 
 const categories = [
-  { name: 'Dresses', image: '/images/e6.jfif' },
-  { name: 'Kurtis', image: '/images/e3.avif', cutout: true },
-  { name: 'Formals', image: '/images/e1.jfif' },
-  { name: 'Casual', image: '/images/e4.avif', cutout: true },
+  { name: 'Dresses', image: '/images/v8.webp' },
+  { name: 'Kurtis', image: '/images/v3.webp' },
+  { name: 'Formals', image: '/images/v7.webp' },
+  { name: 'Casual', image: '/images/v1.webp' },
 ]
 
 function Category() {
